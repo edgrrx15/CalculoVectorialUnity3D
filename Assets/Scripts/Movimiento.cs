@@ -25,10 +25,12 @@ public class Movimiento : MonoBehaviour
             velocidadAbajo.y = Mathf.Sqrt(alturaSalto * -2f * gravedad);
         }
 
+        //Aqui se obtiene el input del teclado para el movimiento horizontal y vertical
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
-        Vector3 mover = Vector3.zero;
+        //vector 3 es una estructura que representa un punto o dirección en el espacio tridimensional (x, y, z)
+        Vector3 mover = Vector3.zero; //zero representa el vector nulo (0, 0, 0)
 
         if (animador != null)
         {
@@ -43,6 +45,7 @@ public class Movimiento : MonoBehaviour
             // (Tema: suma y multiplicación escalar)
             mover = transform.right * x + transform.forward * z;
         }
+
         else
         {
             Transform camara = Camera.main.transform;
@@ -51,10 +54,12 @@ public class Movimiento : MonoBehaviour
             Vector3 camRight = camara.right;
 
             // PROYECCIÓN SOBRE PLANO (eliminación componente Y)
-            camForward.y = 0f;
-            camRight.y = 0f;
+            camForward.y = 0f; // Eliminar componente vertical para movimiento horizontal
+            camRight.y = 0f; // Eliminar componente vertical para movimiento horizontal
 
             // NORMALIZACIÓN (Tema: vector unitario)
+            //  Se saca la magnitud para luego dividir el vector por su magnitud y obtener un vector unitario
+            //  Se usa ese vector unitario para mantener la dirección pero con una magnitud de 1, lo que permite controlar la velocidad de movimiento de manera consistente
             camForward.Normalize();
             camRight.Normalize();
 
@@ -75,9 +80,13 @@ public class Movimiento : MonoBehaviour
         // INTEGRACIÓN DISCRETA (aproximación de integral)
         controlador.Move(mover * velocidad * Time.deltaTime);
 
+
+        //Hace calculos para la gravedad y el salto, aplicando la fórmula de movimiento vertical para actualizar la velocidad y posición del personaje.
         // v = v + aΔt
         velocidadAbajo.y += gravedad * Time.deltaTime;
 
+        //EL MOVE del CharacterController se encarga de mover al personaje en función de la velocidad calculada,
+        //aplicando la fórmula de movimiento rectilíneo uniforme para actualizar la posición del personaje.
         // p = p + vΔt
         controlador.Move(velocidadAbajo * Time.deltaTime);
     }
